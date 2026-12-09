@@ -1,38 +1,112 @@
-$(document).ready(function(){
-    var yearList = $('#list').html();
-    var yearTags = $('#tag').html();
-    $("[name='order']").change(function(){
-        if($(this).val()=='type'){
-            var journal_str = '';
-            var conference_str = '';
-            var phd_str = '';
-            $("div[class*=Journal]").each(function(i,k) {
-                journal_str += $(k).prop("outerHTML");
-            });
-            $("div[class*=Conference]").each(function(i,k) {
-                conference_str += $(k).prop("outerHTML");
-            });
-            $("div[class*=PHD]").each(function(i,k) {
-                phd_str += $(k).prop("outerHTML");
-            });
-            var j_str = '<div class="container" id="Journal"><div class="col-sm-12"><h2>● Journal Articles</h2></div></div>';
-            var c_str = '<div class="container" id="Conference"><div class="col-sm-12"><h2>● Conference Articles</h2></div></div>';
-            var p_str = '<div class="container" id="PHD"><div class="col-sm-12"><h2>● PhD Theses</h2></div></div>';
-            
-            var list_str = '\
-                            <a href="#Preprints">Preprints</a>\
-                            &nbsp;|&nbsp;\
-                            <a href="#Journal">Journal Articles</a>\
-                            &nbsp;|&nbsp;\
-                            <a href="#Conference">Conference Articles</a>\
-                            &nbsp;|&nbsp;\
-                            <a href="#PHD">PhD Theses</a>\
-                        ';
-            $('#tag').empty().append(list_str);
-            $('#list').empty().append(j_str+journal_str+c_str+conference_str+p_str+phd_str);
-        }else{
-            $('#tag').html(yearTags);
-            $('#list').html(yearList);
+document.addEventListener('DOMContentLoaded', function() {
+    var listEl = document.getElementById('list');
+    var tagEl = document.getElementById('tag');
+    var searchInput = document.getElementById('pub-search');
+    var statusEl = document.getElementById('pub-search-status');
+    var orderRadios = document.querySelectorAll("input[name='order']");
+
+    if (!listEl || !tagEl) {
+        return;
+    }
+
+    var yearListHTML = listEl.innerHTML;
+    var yearTagsHTML = tagEl.innerHTML;
+
+    function buildTypeView() {
+        var temp = document.createElement('div');
+        temp.innerHTML = yearListHTML;
+
+        var journals = temp.querySelectorAll("div[class*='Journal']");
+        var conferences = temp.querySelectorAll("div[class*='Conference']");
+        var phds = temp.querySelectorAll("div[class*='PHD']");
+
+        var journalHTML = '';
+        journals.forEach(function(el) { journalHTML += el.outerHTML; });
+
+        var conferenceHTML = '';
+        conferences.forEach(function(el) { conferenceHTML += el.outerHTML; });
+
+        var phdHTML = '';
+        phds.forEach(function(el) { phdHTML += el.outerHTML; });
+
+        var jHeader = '<div class="container" id="Journal"><div class="col-sm-12"><h2>● Journal Articles</h2></div></div>';
+        var cHeader = '<div class="container" id="Conference"><div class="col-sm-12"><h2>● Conference Articles</h2></div></div>';
+        var pHeader = '<div class="container" id="PHD"><div class="col-sm-12"><h2>● PhD Theses</h2></div></div>';
+
+        tagEl.innerHTML =
+            '<a href="#Preprints">Preprints</a>' +
+            '&nbsp;|&nbsp;' +
+            '<a href="#Journal">Journal Articles</a>' +
+            '&nbsp;|&nbsp;' +
+            '<a href="#Conference">Conference Articles</a>' +
+            '&nbsp;|&nbsp;' +
+            '<a href="#PHD">PhD Theses</a>';
+
+        listEl.innerHTML = jHeader + journalHTML + cHeader + conferenceHTML + pHeader + phdHTML;
+    }
+
+    function applyFilter() {
+        if (!searchInput) {
+            return;
         }
+        var rawQuery = searchInput.value.trim();
+        var terms = rawQuery ? rawQuery.toLowerCase().split(/\s+/) : [];
+        var contentEl = document.querySelector('.content');
+        if (!contentEl) {
+            return;
+        }
+
+        // Filter all publication entries (Preprints + #list)
+        var allPubs = contentEl.querySelectorAll('.publication');
+        var visibleCount = 0;
+        allPubs.forEach(function(pub) {
+            var text = pub.textContent.toLowerCase();
+            var match = terms.every(function(term) {
+                return text.indexOf(term) !== -1;
+            });
+            pub.style.display = match ? '' : 'none';
+            if (match) {
+                visibleCount++;
+            }
+        });
+
+        // Hide section headers that have no visible publications beneath them
+        var sectionHeaders = contentEl.querySelectorAll('#Preprints, #list > .container[id]');
+        sectionHeaders.forEach(function(header) {
+            var hasVisible = false;
+            var sibling = header.nextElementSibling;
+            while (sibling && !sibling.matches('.container[id]') && sibling.id !== 'list') {
+                if (sibling.classList.contains('publication') && sibling.style.display !== 'none') {
+                    hasVisible = true;
+                    break;
+                }
+                sibling = sibling.nextElementSibling;
+            }
+            header.style.display = (terms.length === 0 || hasVisible) ? '' : 'none';
+        });
+
+        if (statusEl) {
+            if (terms.length === 0) {
+                statusEl.textContent = '';
+            } else {
+                statusEl.textContent = 'Showing ' + visibleCount + ' of ' + allPubs.length + ' publications';
+            }
+        }
+    }
+
+    orderRadios.forEach(function(radio) {
+        radio.addEventListener('change', function() {
+            if (this.value === 'type') {
+                buildTypeView();
+            } else {
+                tagEl.innerHTML = yearTagsHTML;
+                listEl.innerHTML = yearListHTML;
+            }
+            applyFilter();
+        });
     });
+
+    if (searchInput) {
+        searchInput.addEventListener('input', applyFilter);
+    }
 });

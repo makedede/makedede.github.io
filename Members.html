@@ -5,60 +5,33 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Kede Ma, lab members</title>
+    <meta name="description" content="Current members and alumni of the Multimedia Analytics (MA) Laboratory led by Kede Ma at City University of Hong Kong (CityUHK).">
+    <link rel="canonical" href="https://kedema.org/Members.html">
+    <meta property="og:title" content="Kede Ma, lab members">
+    <meta property="og:description" content="Current members and alumni of the Multimedia Analytics (MA) Laboratory led by Kede Ma at City University of Hong Kong (CityUHK).">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://kedema.org/Members.html">
     <link rel="icon" type="image/svg+xml" href="./svg/MALab-logo-s.svg">
     <link rel="stylesheet" href="./bootstrap/css/bootstrap.min.css">
     <link rel="stylesheet" href="./bootstrap/main.css">
-    <script src="./jquery/jquery-3.3.1.min.js"></script>
 <style>
-.container{
-    max-width: 1000px;
-}
-
-    .members-header {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 24px;
-        margin: 0;
-        padding: 0;
-        line-height: 0.8;
+    .container {
+        max-width: 1000px;
     }
-
-    .members-title {
-        display: inline-block;
-        min-width: 0;
+    .member-portrait-col {
+        position: sticky;
+        top: 24px;
     }
-
-    .members-logo {
-        display: block;
-        width: 25.5rem;
-        max-width: 100%;
-        height: auto;
-        flex: 0 1 25.5rem;
-        min-width: 0;
-        object-fit: contain;
-    }
-
     @media (max-width: 767px) {
-        .members-header {
-            flex-wrap: wrap;
-            justify-content: flex-start;
-            align-items: flex-start;
-            gap: 12px;
-            line-height: 1;
-        }
-
-        .members-title {
-            flex-basis: 100%;
-        }
-
-        .members-logo {
-            width: 20rem;
-            max-width: 100%;
-            flex-basis: 20rem;
+        .member-portrait-col {
+            top: 0;
+            z-index: 10;
+            background: #fff;
+            padding: 10px 0;
+            margin-bottom: 12px;
+            border-bottom: 1px solid #e5e5e5;
         }
     }
-    .box > .container { width: 100%; }
     .member-category { font-size: inherit; font-weight: bold; margin: 0; line-height: inherit; }
     .member-name {
         background: none;
@@ -90,15 +63,20 @@
         <div class="container">
             <div class="col-sm-12">
                 <div class="panel panel-body">
-                    <h1 class="members-header">
-                        <span class="members-title"><b>MA Lab Members</b></span>
-                        <img id="ma-lab-logo" class="members-logo" src="./svg/MALab-logo-r.svg" alt="MA Lab Logo">
+                    <h1 class="page-header-bar">
+                        <span class="page-title"><b>MA Lab Members</b></span>
+                        <a class="page-logo-link" href="./index.html" aria-label="Back to Kede Ma home page">
+                            <img id="ma-lab-logo" class="page-logo" src="./svg/MALab-logo-r.svg" alt="MA Lab Logo">
+                        </a>
                     </h1>
+                    <nav class="site-nav" aria-label="Site navigation">
+                        <a href="./index.html">Home</a><span class="nav-sep" aria-hidden="true">|</span><a href="./Publications.html">Publications</a><span class="nav-sep" aria-hidden="true">|</span><a href="./Bio.html">Biography</a><span class="nav-sep" aria-hidden="true">|</span><span class="nav-current" aria-current="page">Lab Members</span>
+                    </nav>
                 </div>
             </div>
         </div>
         <div class="container">
-            <div class="col-sm-4">
+            <div class="col-sm-4 member-portrait-col">
                 <div style="width:147px;height:158px" class="center-block">
                     <img src="./img/default.jpeg" class="center-block" id="face" alt="Select a member to view their portrait">
                     <br>
@@ -192,7 +170,7 @@
                         <button type="button" class="member-name" name="stuName">Nan Zhong</button> (Postdoc, 03/24-03/26)
                     </li>
                     <li style="list-style:none">
-                        <button type="button" class="member-name" name="stuName">Wei Shang</button> (Ph.D., 11/25, with <a href="https://csdwren.github.io/">Dongwei Ren</a> at TJU)
+                        <button type="button" class="member-name" name="stuName">Wei Shang</button> (Ph.D., 11/25), with <a href="https://csdwren.github.io/">Dongwei Ren</a> at TJU
                         <span class="thesis-title">Thesis: Event-Driven Spatiotemporal Enhancement of Natural Videos</span>
                     </li>
                     <li style="list-style:none">
@@ -204,7 +182,7 @@
                     </li>
 
                     <li style="list-style:none">
-                        <button type="button" class="member-name" name="stuName">Yunqiao Yang</button> (Ph.D., 08/25, with <a href="https://wei-ying.net/">Ying Wei</a>)
+                        <button type="button" class="member-name" name="stuName">Yunqiao Yang</button> (Ph.D., 08/25), with <a href="https://wei-ying.net/">Ying Wei</a>
                         <span class="thesis-title">Thesis: Editing Pre-trained Vision Models for Multi-granularity Adaptation</span>
                     </li>
                     <li style="list-style:none">
@@ -216,7 +194,7 @@
                         <span class="thesis-title">Thesis: Hiding Data in Generative Models</span>
                     </li>
                     <li style="list-style:none">
-                        <button type="button" class="member-name" name="stuName">Yichen Wu</button> (Ph.D., 07/25, with <a href="https://wei-ying.net/">Ying Wei</a>)
+                        <button type="button" class="member-name" name="stuName">Yichen Wu</button> (Ph.D., 07/25), with <a href="https://wei-ying.net/">Ying Wei</a>
                         <span class="thesis-title">Thesis: Advancing Continual Learning from Classic Models to Foundation Models</span>
                     </li>
                     <li style="list-style:none">
@@ -253,7 +231,7 @@
                             We are always seeking "top-performing" students to join our research team. Please send me an email if you are interested, with your CV, transcript and a brief research statement. The "performance" is qualitatively measured by 1) background in mathematics, 2) skill in computer programming, and 3) intuition in working on research projects.
                         </li>
                         <li >
-                            We welcome highly self-motivated undergraduates at CityU to conduct research with us. Self-funded visiting scholars are also welcome to apply.
+                            We welcome highly self-motivated undergraduates at CityUHK to conduct research with us. Self-funded visiting scholars are also welcome to apply.
                         </li>
                     </ul>
                 </div>
@@ -261,31 +239,46 @@
         </div>
     </div>
 <script>
-    $(document).ready(function(){
+    document.addEventListener('DOMContentLoaded', function() {
         var photoRequestId = 0;
-        $("[name='stuName']").on('mouseenter focus click', function(){
-            var stuName = $(this).text().trim();
-            //图片名一定要按照规律写，例如peibeicao，zhihuawang，并且文件后缀一定要固定为jpeg
-            var imgName = "./img/" + stuName.replace(/\s+/g,'').toLowerCase() +'.jpeg';
-            $("[name='stuName']").each(function(){
-                $(this).parent().attr('style','list-style:none');
+        var faceImg = document.getElementById('face');
+        var buttons = document.querySelectorAll("[name='stuName']");
+
+        function showPortrait() {
+            var stuName = this.textContent.trim();
+            // 图片名一定要按照规律写，例如peibeicao，zhihuawang，并且文件后缀一定要固定为jpeg
+            var imgName = './img/' + stuName.replace(/\s+/g, '').toLowerCase() + '.jpeg';
+
+            buttons.forEach(function(btn) {
+                btn.parentElement.style.listStyle = 'none';
             });
-            $(this).parent().removeAttr("style");
+            this.parentElement.style.listStyle = '';
+
             var requestId = ++photoRequestId;
             var photo = new Image();
-            $('#face').attr({src: './img/default.jpeg', alt: 'Portrait unavailable for ' + stuName});
+            faceImg.src = './img/default.jpeg';
+            faceImg.alt = 'Portrait unavailable for ' + stuName;
+
             // Only the latest selection may update the displayed portrait.
-            photo.onload = function(){
-                if(requestId === photoRequestId){
-                    $('#face').attr({src: imgName, alt: 'Portrait of ' + stuName});
+            photo.onload = function() {
+                if (requestId === photoRequestId) {
+                    faceImg.src = imgName;
+                    faceImg.alt = 'Portrait of ' + stuName;
                 }
             };
-            photo.onerror = function(){
-                if(requestId === photoRequestId){
-                    $('#face').attr({src: './img/default.jpeg', alt: 'Portrait unavailable for ' + stuName});
+            photo.onerror = function() {
+                if (requestId === photoRequestId) {
+                    faceImg.src = './img/default.jpeg';
+                    faceImg.alt = 'Portrait unavailable for ' + stuName;
                 }
             };
             photo.src = imgName;
+        }
+
+        buttons.forEach(function(btn) {
+            btn.addEventListener('mouseenter', showPortrait);
+            btn.addEventListener('focus', showPortrait);
+            btn.addEventListener('click', showPortrait);
         });
     });
 </script>
