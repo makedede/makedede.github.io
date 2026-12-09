@@ -39,7 +39,7 @@
 
     #Preprints,
     #list > .container[id] {
-        scroll-margin-top: 145px;
+        scroll-margin-top: 105px;
     }
 
     .pub-controls {
@@ -48,37 +48,7 @@
         align-items: center;
         justify-content: space-between;
         gap: 10px 20px;
-        margin-bottom: 8px;
-    }
-
-    .venue-pills {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 6px;
         margin-bottom: 6px;
-    }
-
-    .venue-pill {
-        background: #fff;
-        border: 1px solid #d0d7de;
-        border-radius: 12px;
-        padding: 2px 10px;
-        font-size: 13px;
-        line-height: 1.5;
-        color: #1367a7;
-        cursor: pointer;
-    }
-
-    .venue-pill:hover {
-        background: #f0f6fb;
-        border-color: #1367a7;
-    }
-
-    .venue-pill.is-active {
-        background: #1367a7;
-        border-color: #1367a7;
-        color: #fff;
     }
 
     #tag {
@@ -157,17 +127,6 @@
 						<label for="pub-search" class="sr-only">Filter publications</label>
 						<input type="search" id="pub-search" class="pub-search-input" placeholder="Filter by title, author, venue, year...">
 					</div>
-				</div>
-				<div class="venue-pills" role="group" aria-label="Filter by venue">
-					<button type="button" class="venue-pill is-active" data-venue="" aria-pressed="true">All</button>
-					<button type="button" class="venue-pill" data-venue="TPAMI" aria-pressed="false">TPAMI</button>
-					<button type="button" class="venue-pill" data-venue="TIP" aria-pressed="false">TIP</button>
-					<button type="button" class="venue-pill" data-venue="IJCV" aria-pressed="false">IJCV</button>
-					<button type="button" class="venue-pill" data-venue="CVPR" aria-pressed="false">CVPR</button>
-					<button type="button" class="venue-pill" data-venue="ECCV" aria-pressed="false">ECCV</button>
-					<button type="button" class="venue-pill" data-venue="NeurIPS" aria-pressed="false">NeurIPS</button>
-					<button type="button" class="venue-pill" data-venue="ICLR" aria-pressed="false">ICLR</button>
-					<button type="button" class="venue-pill" data-venue="ICML" aria-pressed="false">ICML</button>
 				</div>
 				<h5 id="tag">
 					<a href="#Preprints">Preprints</a>
