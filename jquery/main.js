@@ -4,6 +4,7 @@ document.addEventListener('DOMContentLoaded', function() {
     var searchInput = document.getElementById('pub-search');
     var statusEl = document.getElementById('pub-search-status');
     var orderRadios = document.querySelectorAll("input[name='order']");
+    var venueButtons = document.querySelectorAll('.venue-pill');
 
     if (!listEl || !tagEl) {
         return;
@@ -11,6 +12,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     var yearListHTML = listEl.innerHTML;
     var yearTagsHTML = tagEl.innerHTML;
+    var activeVenue = '';
 
     function buildTypeView() {
         var temp = document.createElement('div');
@@ -45,12 +47,23 @@ document.addEventListener('DOMContentLoaded', function() {
         listEl.innerHTML = jHeader + journalHTML + cHeader + conferenceHTML + pHeader + phdHTML;
     }
 
-    function applyFilter() {
-        if (!searchInput) {
-            return;
+    function matchesVenue(pub, venue) {
+        if (!venue) {
+            return true;
         }
-        var rawQuery = searchInput.value.trim();
+        var bolds = pub.querySelectorAll('b');
+        for (var i = 0; i < bolds.length; i++) {
+            if (bolds[i].textContent.trim().toUpperCase() === venue.toUpperCase()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    function applyFilter() {
+        var rawQuery = searchInput ? searchInput.value.trim() : '';
         var terms = rawQuery ? rawQuery.toLowerCase().split(/\s+/) : [];
+        var hasFilter = terms.length > 0 || activeVenue !== '';
         var contentEl = document.querySelector('.content');
         if (!contentEl) {
             return;
@@ -61,9 +74,11 @@ document.addEventListener('DOMContentLoaded', function() {
         var visibleCount = 0;
         allPubs.forEach(function(pub) {
             var text = pub.textContent.toLowerCase();
-            var match = terms.every(function(term) {
+            var textMatch = terms.every(function(term) {
                 return text.indexOf(term) !== -1;
             });
+            var venueMatch = matchesVenue(pub, activeVenue);
+            var match = textMatch && venueMatch;
             pub.style.display = match ? '' : 'none';
             if (match) {
                 visibleCount++;
@@ -82,11 +97,11 @@ document.addEventListener('DOMContentLoaded', function() {
                 }
                 sibling = sibling.nextElementSibling;
             }
-            header.style.display = (terms.length === 0 || hasVisible) ? '' : 'none';
+            header.style.display = (!hasFilter || hasVisible) ? '' : 'none';
         });
 
         if (statusEl) {
-            if (terms.length === 0) {
+            if (!hasFilter) {
                 statusEl.textContent = '';
             } else {
                 statusEl.textContent = 'Showing ' + visibleCount + ' of ' + allPubs.length + ' publications';
@@ -102,6 +117,19 @@ document.addEventListener('DOMContentLoaded', function() {
                 tagEl.innerHTML = yearTagsHTML;
                 listEl.innerHTML = yearListHTML;
             }
+            applyFilter();
+        });
+    });
+
+    venueButtons.forEach(function(btn) {
+        btn.addEventListener('click', function() {
+            var selected = this.getAttribute('data-venue') || '';
+            activeVenue = (activeVenue === selected && selected !== '') ? '' : selected;
+            venueButtons.forEach(function(b) {
+                var isActive = (b.getAttribute('data-venue') || '') === activeVenue;
+                b.classList.toggle('is-active', isActive);
+                b.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+            });
             applyFilter();
         });
     });

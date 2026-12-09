@@ -26,13 +26,65 @@
         max-width: 1000px;
     }
 
+    .pub-sticky-bar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: #fff;
+        padding-top: 10px;
+        padding-bottom: 6px;
+        border-bottom: 1px solid #e5e5e5;
+        margin-bottom: 8px;
+    }
+
+    #Preprints,
+    #list > .container[id] {
+        scroll-margin-top: 145px;
+    }
+
     .pub-controls {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
         gap: 10px 20px;
+        margin-bottom: 8px;
+    }
+
+    .venue-pills {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
         margin-bottom: 6px;
+    }
+
+    .venue-pill {
+        background: #fff;
+        border: 1px solid #d0d7de;
+        border-radius: 12px;
+        padding: 2px 10px;
+        font-size: 13px;
+        line-height: 1.5;
+        color: #1367a7;
+        cursor: pointer;
+    }
+
+    .venue-pill:hover {
+        background: #f0f6fb;
+        border-color: #1367a7;
+    }
+
+    .venue-pill.is-active {
+        background: #1367a7;
+        border-color: #1367a7;
+        color: #fff;
+    }
+
+    #tag {
+        margin-top: 6px;
+        margin-bottom: 4px;
+        line-height: 1.6;
     }
 
     .pub-search-wrap {
@@ -94,7 +146,7 @@
                 </div>
             </div>
         </div>
-		<div class="container">
+		<div class="container pub-sticky-bar">
 			<div class="col-sm-12">
 				<div class="pub-controls">
 					<div>
@@ -105,6 +157,17 @@
 						<label for="pub-search" class="sr-only">Filter publications</label>
 						<input type="search" id="pub-search" class="pub-search-input" placeholder="Filter by title, author, venue, year...">
 					</div>
+				</div>
+				<div class="venue-pills" role="group" aria-label="Filter by venue">
+					<button type="button" class="venue-pill is-active" data-venue="" aria-pressed="true">All</button>
+					<button type="button" class="venue-pill" data-venue="TPAMI" aria-pressed="false">TPAMI</button>
+					<button type="button" class="venue-pill" data-venue="TIP" aria-pressed="false">TIP</button>
+					<button type="button" class="venue-pill" data-venue="IJCV" aria-pressed="false">IJCV</button>
+					<button type="button" class="venue-pill" data-venue="CVPR" aria-pressed="false">CVPR</button>
+					<button type="button" class="venue-pill" data-venue="ECCV" aria-pressed="false">ECCV</button>
+					<button type="button" class="venue-pill" data-venue="NeurIPS" aria-pressed="false">NeurIPS</button>
+					<button type="button" class="venue-pill" data-venue="ICLR" aria-pressed="false">ICLR</button>
+					<button type="button" class="venue-pill" data-venue="ICML" aria-pressed="false">ICML</button>
 				</div>
 				<h5 id="tag">
 					<a href="#Preprints">Preprints</a>
@@ -238,7 +301,7 @@
 					<br>
 					Mu Li, Kanglong Fan, and Kede Ma
 					<br>
-					<i>IEEE Transactions on Pattern Analysis and Machine Intelligence </i>(<b>TPAMI</b>), vol. 48, no. 10, pp. 12260-12275, 2026.
+					<i>IEEE Transactions on Pattern Analysis and Machine Intelligence</i> (<b>TPAMI</b>), vol. 48, no. 10, pp. 12260-12275, 2026.
 					<br>
 					<a href="https://arxiv.org/abs/2305.02536">[arXiv]</a>
 					<a href="https://github.com/limuhit/panoramic_video_scanpath">[GitHub]</a>
@@ -251,7 +314,7 @@
 					<br>
 					Zhan Zhuang, Xiequn Wang, Zebin Chen, Feiyang Ye, Ying Wei, Kede Ma, and Yu Zhang
 					<br>
-					<i>Conference on Empirical Methods in Natural Language Processing </i>(<b>EMNLP</b>), 2026.
+					<i>Conference on Empirical Methods in Natural Language Processing</i> (<b>EMNLP</b>), 2026.
 					<br>
 					<a href="https://arxiv.org/abs/2603.01025">[arXiv]</a>
 					<a href="https://github.com/Multimedia-Analytics-Laboratory/OTV">[GitHub]</a>
@@ -264,7 +327,7 @@
 					<br>
 					Nan Zhong, Mian Zou, Yiran Xu, Zhenxing Qian, Xinpeng Zhang, Baoyuan Wu, and Kede Ma
 					<br>
-					<i>IEEE Transactions on Pattern Analysis and Machine Intelligence </i>(<b>TPAMI</b>), vol. 48, no. 6, pp. 6192-6207, 2026.
+					<i>IEEE Transactions on Pattern Analysis and Machine Intelligence</i> (<b>TPAMI</b>), vol. 48, no. 6, pp. 6192-6207, 2026.
 					<br>
 					<a href="https://arxiv.org/abs/2512.05651">[arXiv]</a>
 					<a href="https://github.com/Ekko-zn/SDAIE">[GitHub]</a>
@@ -277,7 +340,7 @@
 					<br>
 					Tianhe Wu, Ruibin Li, Lei Zhang, and Kede Ma
 					<br>
-					<i>International Conference on Machine Learning </i>(<b>ICML</b>), 2026.
+					<i>International Conference on Machine Learning</i> (<b>ICML</b>), 2026.
 					<br>
 					<a href="https://arxiv.org/abs/2602.03139">[arXiv]</a>
 					<a href="https://github.com/Multimedia-Analytics-Laboratory/dpdmd">[GitHub]</a>
@@ -290,7 +353,7 @@
 					<br>
 					Xin Chen, Chuanyu Sun, Jiao Xu, Houwen Peng, Dong Wang, Huchuan Lu, and Kede Ma
 					<br>
-					<i>International Conference on Machine Learning </i>(<b>ICML</b>), 2026.
+					<i>International Conference on Machine Learning</i> (<b>ICML</b>), 2026.
 					<br>
 					<a href="https://arxiv.org/abs/2605.07379">[arXiv]</a>
 					<a href="https://github.com/Multimedia-Analytics-Laboratory/RELO">[GitHub]</a>
@@ -303,7 +366,7 @@
 					<br>
 					Mu Li, Kede Ma, Jinxing Li, and David Zhang
 					<br>
-					<i>IEEE Transactions on Circuits and Systems for Video Technology </i>(<b>TCSVT</b>), vol. 36, no. 4, pp. 5497-5509, 2026.
+					<i>IEEE Transactions on Circuits and Systems for Video Technology</i> (<b>TCSVT</b>), vol. 36, no. 4, pp. 5497-5509, 2026.
 					<br>
 					<a href="https://arxiv.org/abs/2112.13227">[arXiv]</a>
 					<a href="https://github.com/limuhit/pseudocylindrical_convolution">[GitHub]</a>
@@ -316,7 +379,7 @@
 					<br>
 					Jian Zou, Xiaoyu Xu, Zhihua Wang, Yilin Wang, Balu Adsumilli, and Kede Ma
 					<br>
-					<i>IEEE Conference on Computer Vision and Pattern Recognition </i>(<b>CVPR</b>), 2026.
+					<i>IEEE Conference on Computer Vision and Pattern Recognition</i> (<b>CVPR</b>), 2026.
 					<br>
 					<a href="https://arxiv.org/abs/2603.11525">[arXiv]</a>
 					<a href="https://github.com/Multimedia-Analytics-Laboratory/MDS-VQA">[GitHub]</a>
@@ -348,7 +411,7 @@
 					<br>
 					Peibei Cao, Chenyang Le, Yuming Fang, and Kede Ma
 					<br>
-					<i>IEEE Transactions on Visualization and Computer Graphics </i>(<b>TVCG</b>), vol. 31, no. 10, pp. 8268-8282, 2025.
+					<i>IEEE Transactions on Visualization and Computer Graphics</i> (<b>TVCG</b>), vol. 31, no. 10, pp. 8268-8282, 2025.
 					<br>
 					<a href="https://arxiv.org/abs/2206.09146">[arXiv]</a>
 				</div>
@@ -360,7 +423,7 @@
 					<br>
 					Mian Zou, Baosheng Yu, Yibing Zhan, Siwei Lyu, and Kede Ma
 					<br>
-					<i>IEEE Transactions on Circuits and Systems for Video Technology </i>(<b>TCSVT</b>), vol. 35, no. 10, pp. 9950-9963, 2025.
+					<i>IEEE Transactions on Circuits and Systems for Video Technology</i> (<b>TCSVT</b>), vol. 35, no. 10, pp. 9950-9963, 2025.
 					<br>
 					<a href="https://arxiv.org/abs/2408.16305">[arXiv]</a>
 					<a href="https://github.com/MZMMSEC/SJEDD">[GitHub]</a>
@@ -373,7 +436,7 @@
 					<br>
 					Ronghuan Wu, Wanchao Su, Kede Ma, and Jing Liao
 					<br>
-					<i>International Journal of Computer Vision </i>(<b>IJCV</b>), vol. 133, no. 6, pp. 3149-3165, 2025.
+					<i>International Journal of Computer Vision</i> (<b>IJCV</b>), vol. 133, no. 6, pp. 3149-3165, 2025.
 					<br>
 					<a href="https://arxiv.org/abs/2404.12347">[arXiv]</a> (preferred version)
 					<a href="https://aniclipart.github.io/">[Project Page]</a>
@@ -399,7 +462,7 @@
 					<br>
 					Youneng Bao*, Yiping Liu*, Zhuo Chen, Yongsheng Liang, Mu Li, and Kede Ma (*Equal contribution)
 					<br>
-					<i>International Conference on Computer Vision </i>(<b>ICCV</b>), 2025.
+					<i>International Conference on Computer Vision</i> (<b>ICCV</b>), 2025.
 					<br>
 					<a href="https://arxiv.org/abs/2507.17221">[arXiv]</a>
 					<a href="https://nouise.github.io/DD-RUO/">[Project Page]</a>
@@ -412,7 +475,7 @@
 					<br>
 					Mian Zou, Nan Zhong, Baosheng Yu, Yibing Zhan, and Kede Ma
 					<br>
-					<i>International Conference on Computer Vision </i>(<b>ICCV</b>), 2025. (<span class="publication-highlight"><i>Highlight</i></span>)
+					<i>International Conference on Computer Vision</i> (<b>ICCV</b>), 2025. (<span class="publication-highlight"><i>Highlight</i></span>)
 					<br>
 					<a href="https://arxiv.org/abs/2507.22824">[arXiv]</a>
 					<a href="https://github.com/MZMMSEC/AIGFD_BLO">[GitHub]</a>
@@ -427,7 +490,7 @@
 					<br>
 					Xuehao Wang, Yanbin Wei, Yuhe Nie, Kede Ma, Yu Zhang, and Ying Wei
 					<br>
-					<i>International Conference on Machine Learning </i>(<b>ICML</b>), 2025.
+					<i>International Conference on Machine Learning</i> (<b>ICML</b>), 2025.
 					<br>
 					<a href="https://arxiv.org/abs/2506.05713">[arXiv]</a>
 					<a href="https://github.com/zwebzone/coto">[GitHub]</a>
@@ -442,7 +505,7 @@
 					<br>
 					Yuzhou Cheng, Ge Sun, Guozhou Zheng, Qiang Zhang, and Huajun Chen
 					<br>
-					<i>Annual Meeting of the Association for Computational Linguistics </i>(<b>ACL</b>), 2025.
+					<i>Annual Meeting of the Association for Computational Linguistics</i> (<b>ACL</b>), 2025.
 					<br>
 					<a href="https://arxiv.org/abs/2404.08008">[arXiv]</a>
 					<a href="https://github.com/weiji-Feng/MAD-Eval">[GitHub]</a>
@@ -455,7 +518,7 @@
 					<br>
 					Mian Zou, Baosheng Yu, Yibing Zhan, Siwei Lyu, and Kede Ma
 					<br>
-					<i>IEEE Transactions on Information Forensics and Security </i>(<b>TIFS</b>), vol. 20, pp. 4512-4524, 2025. 
+					<i>IEEE Transactions on Information Forensics and Security</i> (<b>TIFS</b>), vol. 20, pp. 4512-4524, 2025. 
 					<br>
 					<a href="https://arxiv.org/abs/2405.08487">[arXiv]</a>
 					<a href="https://github.com/MZMMSEC/SO-DFD">[GitHub]</a>
@@ -469,7 +532,7 @@
 					<br>
 					Du Chen*, Tianhe Wu*, Kede Ma, and Lei Zhang (*Equal contribution)
 					<br>
-					<i>IEEE Conference on Computer Vision and Pattern Recognition </i>(<b>CVPR</b>), 2025.
+					<i>IEEE Conference on Computer Vision and Pattern Recognition</i> (<b>CVPR</b>), 2025.
 					<br>
 					<a href="https://www.arxiv.org/abs/2503.11221">[arXiv]</a>
 					<a href="https://tianhewu.github.io/A-FINE-page.github.io/">[Project Page]</a>
@@ -482,7 +545,7 @@
 					<br>
 					Haoyu Chen, Yunqiao Yang, Nan Zhong, and Kede Ma
 					<br>
-					<i>IEEE Conference on Computer Vision and Pattern Recognition </i>(<b>CVPR</b>), 2025.
+					<i>IEEE Conference on Computer Vision and Pattern Recognition</i> (<b>CVPR</b>), 2025.
 					<br>
 					<a href="https://arxiv.org/abs/2503.18459">[arXiv]</a>
 					<a href="https://github.com/haoychen3/DMIH/">[GitHub]</a>
@@ -544,7 +607,7 @@
 					<br>
 					Wei Sun, Wen Wen, Xiongkuo Min, Long Lan, Guangtao Zhai, and Kede Ma
 					<br>
-					<i>IEEE Transactions on Pattern Analysis and Machine Intelligence </i>(<b>TPAMI</b>), vol. 46, no. 11, pp. 7056-7071, 2024. 
+					<i>IEEE Transactions on Pattern Analysis and Machine Intelligence</i> (<b>TPAMI</b>), vol. 46, no. 11, pp. 7056-7071, 2024. 
 					<br>
 					<a href="https://arxiv.org/abs/2307.13981">[arXiv]</a>
 					<a href="https://github.com/sunwei925/MinimalisticVQA">[GitHub]</a>
@@ -573,7 +636,7 @@
 					<br>
 					Wen Wen, Mu Li, Yiru Yao, Xiangjie Sui, Yabin Zhang, Long Lan, Yuming Fang, and Kede Ma
 					<br>
-					<i>IEEE Transactions on Circuits and Systems for Video Technology </i>(<b>TCSVT</b>), vol. 34, no. 9, pp. 8368-8381, 2024.
+					<i>IEEE Transactions on Circuits and Systems for Video Technology</i> (<b>TCSVT</b>), vol. 34, no. 9, pp. 8368-8381, 2024.
 					<br>
 					<a href="https://arxiv.org/abs/2206.08751">[arXiv]</a>
 					<a href="https://github.com/limuhit/VR-Video-Quality-in-the-Wild">[GitHub]</a>
@@ -586,7 +649,7 @@
 					<br>
 					Peibei Cao, Haoyu Chen, Jingzhe Ma, Yu-Chieh Yuan, Zhiyong Xie, Xin Xie, Haiqing Bai, and Kede Ma
 					<br>
-					<i>European Conference on Computer Vision </i>(<b>ECCV</b>), 2024.
+					<i>European Conference on Computer Vision</i> (<b>ECCV</b>), 2024.
 					<br>
 					<a href="https://arxiv.org/abs/2407.13179">[arXiv]</a>
 					<a href="https://github.com/cpb68/EPIC-HDR/">[GitHub]</a>
@@ -599,7 +662,7 @@
 					<br>
 					Wei Shang, Dongwei Ren, Wanying Zhang, Yuming Fang, Wangmeng Zuo, and Kede Ma
 					<br>
-					<i>European Conference on Computer Vision </i>(<b>ECCV</b>), 2024.
+					<i>European Conference on Computer Vision</i> (<b>ECCV</b>), 2024.
 					<br>
 					<a href="https://arxiv.org/abs/2407.09919">[arXiv]</a>
 					<a href="https://github.com/shangwei5/ST-AVSR">[GitHub]</a>
@@ -612,7 +675,7 @@
 					<br>
 					Jiaqi He, Zhihua Wang, Leon Wang, Tsein-I Liu, Yuming Fang, Qilin Sun, and Kede Ma
 					<br>
-					<i>European Conference on Computer Vision </i>(<b>ECCV</b>), 2024.
+					<i>European Conference on Computer Vision</i> (<b>ECCV</b>), 2024.
 					<br>
 					<a href="https://arxiv.org/abs/2407.10181">[arXiv]</a>
 					<a href="https://github.com/real-hjq/MS-SWD">[GitHub]</a>
@@ -625,7 +688,7 @@
 					<br>
 					Tianhe Wu, Kede Ma, Jie Liang, Yujiu Yang, and Lei Zhang
 					<br>
-					<i>European Conference on Computer Vision </i>(<b>ECCV</b>), 2024.
+					<i>European Conference on Computer Vision</i> (<b>ECCV</b>), 2024.
 					<br>
 					<a href="https://arxiv.org/abs/2403.10854">[arXiv]</a>
 					<a href="https://github.com/TianheWu/MLLMs-for-IQA">[GitHub]</a>
@@ -638,7 +701,7 @@
 					<br>
 					Xiangyang Zhu, Kede Ma, and Wufeng Xue
 					<br>
-					<i>Chinese Conference on Pattern Recognition and Computer Vision </i>(<b>PRCV</b>), 2024.
+					<i>Chinese Conference on Pattern Recognition and Computer Vision</i> (<b>PRCV</b>), 2024.
 					<br>
 					<a href="https://arxiv.org/abs/2201.08388">[arXiv]</a>
 					<a href="https://github.com/yangyangyang127/RobustLV">[GitHub]</a>
@@ -651,7 +714,7 @@
 					<br>
 					Dingquan Li, Kede Ma, Jing Wang, and Ge Li
 					<br>
-					<i>IEEE Transactions on Image Processing </i>(<b>TIP</b>), vol. 33, pp. 1965-1976, 2024.
+					<i>IEEE Transactions on Image Processing</i> (<b>TIP</b>), vol. 33, pp. 1965-1976, 2024.
 					<br>
 					<a href="https://arxiv.org/abs/2402.11250">[arXiv]</a>
 					<a href="https://github.com/lidq92/mpeg-pcc-tmc13">[GitHub]</a>
@@ -664,7 +727,7 @@
 					<br>
 					Weixia Zhang, Kede Ma, Guangtao Zhai, and Xiaokang Yang
 					<br>
-					<i>IEEE Transactions on Image Processing </i>(<b>TIP</b>), vol. 33, pp. 1898-1910, 2024. 
+					<i>IEEE Transactions on Image Processing</i> (<b>TIP</b>), vol. 33, pp. 1898-1910, 2024. 
 					<br>
 					<a href="https://arxiv.org/abs/2107.13429">[arXiv]</a>
 					<a href="https://github.com/zwx8981/TSN-IQA">[GitHub]</a>
@@ -677,7 +740,7 @@
 					<br>
 					Peibei Cao, Rafał K. Mantiuk, and Kede Ma
 					<br>
-					<i>IEEE Conference on Computer Vision and Pattern Recognition </i>(<b>CVPR</b>), 2024.
+					<i>IEEE Conference on Computer Vision and Pattern Recognition</i> (<b>CVPR</b>), 2024.
 					<br>
 					<a href="https://arxiv.org/abs/2310.12877">[arXiv]</a>
 					<a href="https://github.com/cpb68/HDRQA">[GitHub]</a>
@@ -690,7 +753,7 @@
 					<br>
 					Wen Wen, Mu Li, Yabin Zhang, Yiting Liao, Junlin Li, Li Zhang, and Kede Ma
 					<br>
-					<i>IEEE Conference on Computer Vision and Pattern Recognition </i>(<b>CVPR</b>), 2024.
+					<i>IEEE Conference on Computer Vision and Pattern Recognition</i> (<b>CVPR</b>), 2024.
 					<br>
 					<a href="https://arxiv.org/abs/2402.19276">[arXiv]</a>
 					<a href="https://github.com/winwinwenwen77/ModularBVQA">[GitHub]</a>
@@ -703,7 +766,7 @@
 					<br>
 					Kanglong Fan, Wen Wen, Mu Li, Yifan Peng, and Kede Ma
 					<br>
-					<i>IEEE Conference on Computer Vision and Pattern Recognition </i>(<b>CVPR</b>), 2024.
+					<i>IEEE Conference on Computer Vision and Pattern Recognition</i> (<b>CVPR</b>), 2024.
 					<br>
 					<a href="https://arxiv.org/abs/2404.00252">[arXiv]</a>
 				</div>
@@ -715,7 +778,7 @@
 					<br>
 					Peibei Cao, Dingquan Li, and Kede Ma
 					<br>
-					<i>Conference on Parsimony and Learning </i>(<b>CPAL</b>), 2024.
+					<i>Conference on Parsimony and Learning</i> (<b>CPAL</b>), 2024.
 					<br>
 					<a href="https://arxiv.org/abs/2207.14769">[arXiv]</a>
 				</div>
@@ -746,7 +809,7 @@
 					<br>
 					Zhihua Wang, Keshuo Xu, Yang Yang, Jianlei Dong, Shuhang Gu, Lihao Xu, Yuming Fang, and Kede Ma
 					<br>
-					<i>IEEE Transactions on Pattern Analysis and Machine Intelligence </i>(<b>TPAMI</b>), vol. 45, no. 8, pp. 10114-10128, 2023.  
+					<i>IEEE Transactions on Pattern Analysis and Machine Intelligence</i> (<b>TPAMI</b>), vol. 45, no. 8, pp. 10114-10128, 2023.  
 					<br>
 					<a href="https://arxiv.org/abs/2205.13489">[arXiv]</a>
 					<a href="https://github.com/hellooks/CDNet">[GitHub]</a>
@@ -759,7 +822,7 @@
 					<br>
 					Weixia Zhang, Guangtao Zhai, Ying Wei, Xiaokang Yang, and Kede Ma
 					<br>
-					<i>IEEE Conference on Computer Vision and Pattern Recognition </i>(<b>CVPR</b>), 2023.
+					<i>IEEE Conference on Computer Vision and Pattern Recognition</i> (<b>CVPR</b>), 2023.
 					<br>
 					<a href="https://arxiv.org/abs/2303.14968">[arXiv]</a>
 					<a href="https://github.com/zwx8981/LIQE">[GitHub]</a>
@@ -772,7 +835,7 @@
 					<br>
 					Haoyu Chen, Zhihua Wang, Yang Yang, Qilin Sun, and Kede Ma
 					<br>
-					<i>IEEE Conference on Computer Vision and Pattern Recognition </i>(<b>CVPR</b>), 2023.
+					<i>IEEE Conference on Computer Vision and Pattern Recognition</i> (<b>CVPR</b>), 2023.
 					<br>
 					<a href="https://arxiv.org/abs/2303.14964">[arXiv]</a>
 					<a href="https://github.com/haoychen3/CD-Flow">[GitHub]</a>
@@ -785,7 +848,7 @@
 					<br>
 					Wei Shang, Dongwei Ren, Yi Yang, Hongzhi Zhang, Kede Ma, and Wangmeng Zuo
 					<br>
-					<i>IEEE Conference on Computer Vision and Pattern Recognition </i>(<b>CVPR</b>), 2023.
+					<i>IEEE Conference on Computer Vision and Pattern Recognition</i> (<b>CVPR</b>), 2023.
 					<br>
 					<a href="https://arxiv.org/abs/2303.15043">[arXiv]</a>
 					<a href="https://github.com/shangwei5/VIDUE">[GitHub]</a>
@@ -798,7 +861,7 @@
 					<br>
 					Weixia Zhang, Dingquan Li, Chao Ma, Guangtao Zhai, Xiaokang Yang, and Kede Ma
 					<br>
-					<i>IEEE Transactions on Pattern Analysis and Machine Intelligence </i>(<b>TPAMI</b>), vol. 45, no. 3, pp. 2864-2878, 2023. 
+					<i>IEEE Transactions on Pattern Analysis and Machine Intelligence</i> (<b>TPAMI</b>), vol. 45, no. 3, pp. 2864-2878, 2023. 
 					<br>
 					<a href="https://arxiv.org/abs/2102.09717">[arXiv]</a>
 					<a href="https://github.com/zwx8981/BIQA_CL">[GitHub]</a>
@@ -811,7 +874,7 @@
 					<br>
 					Haotao Wang, Tianlong Chen, Zhangyang Wang, and Kede Ma
 					<br>
-					<i>Machine Learning </i>(<b>ML</b>), vol. 112, no. 3, pp. 1033-1051, 2023.
+					<i>Machine Learning</i> (<b>ML</b>), vol. 112, no. 3, pp. 1033-1051, 2023.
 					<br>
 					<a href="https://kedema.org/paper/22_ML.pdf">[PDF]</a>
 					<a href="https://github.com/VITA-Group/Troubleshooting_Image_Segmentation">[GitHub]</a>
@@ -872,7 +935,7 @@
 					<br>
 					Zhihua Wang and Kede Ma
 					<br>
-					<i>IEEE Transactions on Pattern Analysis and Machine Intelligence </i>(<b>TPAMI</b>), vol. 44, no. 9, pp. 4577-4590, 2022.  
+					<i>IEEE Transactions on Pattern Analysis and Machine Intelligence</i> (<b>TPAMI</b>), vol. 44, no. 9, pp. 4577-4590, 2022.  
 					<br>
 					<a href="https://arxiv.org/abs/2003.03849">[arXiv]</a>
 				</div>
@@ -884,7 +947,7 @@
 					<br>
 					Xiangjie Sui, Kede Ma, Yiru Yao, and Yuming Fang
 					<br>
-					<i>IEEE Transactions on Visualization and Computer Graphics </i>(<b>TVCG</b>), vol. 28, no. 8, pp. 3022-3034, 2022. 
+					<i>IEEE Transactions on Visualization and Computer Graphics</i> (<b>TVCG</b>), vol. 28, no. 8, pp. 3022-3034, 2022. 
 					<br>
 					<a href="https://arxiv.org/abs/2005.10547">[arXiv]</a>
 					<a href="https://github.com/xiangjieSui/Omnidirectional-Images-as-Moving-Camera-Videos">[GitHub]</a>
@@ -909,7 +972,7 @@
 					<br>
 					Keyan Ding, Kede Ma, Shiqi Wang, and Eero P. Simoncelli
 					<br>
-					<i>IEEE Transactions on Pattern Analysis and Machine Intelligence </i>(<b>TPAMI</b>), vol. 44, no. 5, pp. 2567-2581, 2022. 
+					<i>IEEE Transactions on Pattern Analysis and Machine Intelligence</i> (<b>TPAMI</b>), vol. 44, no. 5, pp. 2567-2581, 2022. 
 					<br>
 					<a href="https://arxiv.org/abs/2004.07728">[arXiv]</a>
 					<a href="https://github.com/dingkeyan93/DISTS">[GitHub]</a>
@@ -968,7 +1031,7 @@
 					<br>
 					<i>International Joint Conference on Artificial Intelligence</i>
 					<br>
-					<i>Workshop on Weakly Supervised Representation Learning </i>(<b>IJCAIW</b>), 2021. (<span class="publication-highlight"><i>Best Paper Runner-Up</i></span>)
+					<i>Workshop on Weakly Supervised Representation Learning</i> (<b>IJCAIW</b>), 2021. (<span class="publication-highlight"><i>Best Paper Runner-Up</i></span>)
 					<br>
 					<a href="https://arxiv.org/abs/2106.14008">[arXiv]</a>
 					<a href="https://github.com/wangzhihua520/SemiNCL_IQA">[GitHub]</a>
@@ -981,7 +1044,7 @@
 					<br>
 					Peibei Cao, Zhangyang Wang, and Kede Ma
 					<br>
-					<i>IEEE Conference on Computer Vision and Pattern Recognition </i>(<b>CVPR</b>), 2021.
+					<i>IEEE Conference on Computer Vision and Pattern Recognition</i> (<b>CVPR</b>), 2021.
 					<br>
 					<a href="https://arxiv.org/abs/2106.10080">[arXiv]</a>
 				</div>
@@ -993,7 +1056,7 @@
 					<br>
 					Zhihua Wang, Haotao Wang, Tianlong Chen, Zhangyang Wang, and Kede Ma
 					<br>
-					<i>IEEE Conference on Computer Vision and Pattern Recognition </i>(<b>CVPR</b>), 2021.
+					<i>IEEE Conference on Computer Vision and Pattern Recognition</i> (<b>CVPR</b>), 2021.
 					<br>
 					<a href="https://arxiv.org/abs/2105.06747">[arXiv]</a>
 				</div>
@@ -1005,7 +1068,7 @@
 					<br>
 					Weixia Zhang, Kede Ma, Guangtao Zhai, and Xiaokang Yang
 					<br>
-					<i>IEEE Transactions on Image Processing </i>(<b>TIP</b>), vol. 30, pp. 3474-3486, 2021.
+					<i>IEEE Transactions on Image Processing</i> (<b>TIP</b>), vol. 30, pp. 3474-3486, 2021.
 					<br>
 					<a href="https://arxiv.org/abs/2005.13983">[arXiv]</a>
 					<a href="https://github.com/zwx8981/UNIQUE">[GitHub]</a>
@@ -1018,7 +1081,7 @@
 					<br>
 					Jiebin Yan, Yu Zhong, Yuming Fang, Zhangyang Wang, and Kede Ma
 					<br>
-					<i>International Journal of Computer Vision </i>(<b>IJCV</b>), vol. 129, no. 5, pp. 1768-1786, 2021. 
+					<i>International Journal of Computer Vision</i> (<b>IJCV</b>), vol. 129, no. 5, pp. 1768-1786, 2021. 
 					<br>
 					<a href="https://arxiv.org/abs/2103.00259">[arXiv]</a>
 					<a href="https://github.com/QTJiebin/MAD_Segmentation">[GitHub]</a>
@@ -1031,7 +1094,7 @@
 					<br>
 					Keyan Ding, Kede Ma, Shiqi Wang, and Eero P. Simoncelli
 					<br>
-					<i>International Journal of Computer Vision </i>(<b>IJCV</b>), vol. 129, no. 4, pp. 1258-1281, 2021. 
+					<i>International Journal of Computer Vision</i> (<b>IJCV</b>), vol. 129, no. 4, pp. 1258-1281, 2021. 
 					<br>
 					<a href="https://arxiv.org/abs/2005.01338">[arXiv]</a>
 					<a href="https://github.com/dingkeyan93/IQA-optimization">[GitHub]</a>
@@ -1063,7 +1126,7 @@
 					<br>
 					Zhengfang Duanmu*, Wentao Liu*, Zhuoran Li, Kede Ma, and Zhou Wang (*Equal contribution)
 					<br>
-					<i>IEEE Transactions on Image Processing </i>(<b>TIP</b>), vol. 29, pp. 6180-6193, 2020.
+					<i>IEEE Transactions on Image Processing</i> (<b>TIP</b>), vol. 29, pp. 6180-6193, 2020.
 					<br>
 					<a href="https://arxiv.org/abs/1912.07126">[arXiv]</a>
 					<a href="https://github.com/UWIVC/randd">[GitHub]</a>
@@ -1076,7 +1139,7 @@
 					<br>
 					Mu Li, Kede Ma, Jane You, David Zhang, and Wangmeng Zuo
 					<br>
-					<i>IEEE Transactions on Image Processing </i>(<b>TIP</b>), vol. 29, pp. 5900-5911, 2020.
+					<i>IEEE Transactions on Image Processing</i> (<b>TIP</b>), vol. 29, pp. 5900-5911, 2020.
 					<br>	
 					<a href="https://arxiv.org/abs/1906.10057">[arXiv]</a>
 					<a href="https://github.com/limuhit/SCAE">[GitHub]</a>
@@ -1089,7 +1152,7 @@
 					<br>
 					Hui Li, Kede Ma, Hongwei Yong, and Lei Zhang
 					<br>
-					<i>IEEE Transactions on Image Processing </i>(<b>TIP</b>), vol. 29, pp. 5805-5816, 2020.
+					<i>IEEE Transactions on Image Processing</i> (<b>TIP</b>), vol. 29, pp. 5805-5816, 2020.
 					<br>
 					<a href="https://kedema.org/paper/20_TIP_MS-SPF-MEF.pdf">[PDF]</a>
 					<a href="https://github.com/xiaohuiben/fmmef-TIP-2020">[GitHub]</a>
@@ -1103,7 +1166,7 @@
 					<br>
 					Yuming Fang, Hanwei Zhu, Yan Zeng, Kede Ma, and Zhou Wang
 					<br>
-					<i>IEEE Conference on Computer Vision and Pattern Recognition  </i>(<b>CVPR</b>), 2020.
+					<i>IEEE Conference on Computer Vision and Pattern Recognition </i> (<b>CVPR</b>), 2020.
 					<br>
 					<a href="https://kedema.org/paper/20_CVPR_SPAQ.pdf">[PDF]</a>
 					<a href="https://github.com/h4nwei/SPAQ">[GitHub]</a>
@@ -1130,7 +1193,7 @@
 					<br>
 					Kede Ma, Zhengfang Duanmu, Hanwei Zhu, Yuming Fang, and Zhou Wang
 					<br>
-					<i>IEEE Transactions on Image Processing </i>(<b>TIP</b>),  vol. 29, pp. 2808-2819, 2020.
+					<i>IEEE Transactions on Image Processing</i> (<b>TIP</b>),  vol. 29, pp. 2808-2819, 2020.
 					<br>
 					<a href="https://kedema.org/paper/19_TIP_MEF-Net.pdf">[PDF]</a>
 					<a href="https://github.com/makedede/MEFNet">[GitHub]</a>
@@ -1143,7 +1206,7 @@
 					<br>
 					Yuming Fang, Hanwei Zhu, Kede Ma, Zhou Wang, and Shutao Li
 					<br>
-					<i>IEEE Transactions on Image Processing </i>(<b>TIP</b>), vol. 29, pp. 1127-1138, 2020.
+					<i>IEEE Transactions on Image Processing</i> (<b>TIP</b>), vol. 29, pp. 1127-1138, 2020.
 					<br>
 					<a href="https://kedema.org/paper/19_TIP_MEF-SSIMd.pdf">[PDF]</a>
 					<a href="https://github.com/h4nwei/MEF-SSIMd">[GitHub]</a>
@@ -1156,7 +1219,7 @@
 					<br>
 					Kede Ma, Zhengfang Duanmu, Zhou Wang, Qingbo Wu, Wentao Liu, Hongwei Yong, Hongliang Li, and Lei Zhang
 					<br>
-					<i>IEEE Transactions on Pattern Analysis and Machine Intelligence </i>(<b>TPAMI</b>), vol. 42, no. 4, pp. 851-864, 2020. 
+					<i>IEEE Transactions on Pattern Analysis and Machine Intelligence</i> (<b>TPAMI</b>), vol. 42, no. 4, pp. 851-864, 2020. 
 					<br>
 					<a href="https://kedema.org/paper/19_TPAMI_gMAD.pdf">[PDF]</a>
 					<a href="https://kedema.org/project/gMAD/index.html">[Project Page]</a>
@@ -1219,7 +1282,7 @@
 					<br>
 					Zhengfang Duanmu, Kede Ma, and Zhou Wang
 					<br>
-					<i>IEEE Transactions on Image Processing </i>(<b>TIP</b>), vol. 27, no. 12, pp. 6135-6146, 2018.  
+					<i>IEEE Transactions on Image Processing</i> (<b>TIP</b>), vol. 27, no. 12, pp. 6135-6146, 2018.  
 					<br>
 						<a href="https://kedema.org/paper/18_TIP_ECT-QoE.pdf">[PDF]</a>
 				</div>
@@ -1231,7 +1294,7 @@
 					<br>
 					Kede Ma, Huan Fu, Tongliang Liu, Zhou Wang, and  Dacheng Tao
 					<br>
-					<i>IEEE Transactions on Image Processing </i>(<b>TIP</b>), vol. 27, no. 10, pp. 5155-5166, 2018.   
+					<i>IEEE Transactions on Image Processing</i> (<b>TIP</b>), vol. 27, no. 10, pp. 5155-5166, 2018.   
 					<br>
 						<a href="https://arxiv.org/abs/1612.01227">[arXiv]</a>
 						<a href="https://kedema.org/code/blurMapping.rar">[Caffe Code]</a>
@@ -1244,7 +1307,7 @@
 					<br>
 					Qingbo Wu, Hongliang Li,  King N. Ngan, and Kede Ma
 					<br>
-					<i>IEEE Transactions on Circuits and Systems for Video Technology </i>(<b>TCSVT</b>), vol. 28, no. 9, pp. 2078-2089, 2018.    
+					<i>IEEE Transactions on Circuits and Systems for Video Technology</i> (<b>TCSVT</b>), vol. 28, no. 9, pp. 2078-2089, 2018.    
 					<br>
 						<a href="https://kedema.org/paper/18_TCSVT_Wu.pdf">[PDF]</a>
 				</div>
@@ -1256,7 +1319,7 @@
 					<br>
 					Kede Ma, Zhengfang Duanmu, Hojatollah Yeganeh, and Zhou Wang
 					<br>
-					<i>IEEE Transactions on Computational Imaging </i>(<b>TCI</b>), vol. 4, no. 1, pp. 60-72, 2018.  
+					<i>IEEE Transactions on Computational Imaging</i> (<b>TCI</b>), vol. 4, no. 1, pp. 60-72, 2018.  
 					<br>
 						<a href="https://kedema.org/paper/18_TCI_MEFOpt.pdf">[PDF]</a>
 						<a href="https://kedema.org/code/MEFOpt.rar">[MATLAB Code]</a>
@@ -1270,7 +1333,7 @@
 					<br>
 					Kede Ma, Wentao Liu, Kai Zhang, Zhengfang Duanmu, Zhou Wang, and Wangmeng Zuo
 					<br>
-					<i>IEEE Transactions on Image Processing </i>(<b>TIP</b>), vol. 27, no. 3, pp. 1202-1213, 2018. 
+					<i>IEEE Transactions on Image Processing</i> (<b>TIP</b>), vol. 27, no. 3, pp. 1202-1213, 2018. 
 					<br>
 						<a href="https://kedema.org/paper/18_TIP_MEON.pdf">[PDF]</a>
 						<a href="https://ece.uwaterloo.ca/~zduanmu/tip2018biqa/">[Project Page]</a>
@@ -1283,7 +1346,7 @@
 					<br>
 					Kede Ma, Zhengfang Duanmu, and Zhou Wang
 					<br>
-					<i>IEEE International Conference on Acoustics, Speech, and Signal Processing </i>(<b>ICASSP</b>), 2018.
+					<i>IEEE International Conference on Acoustics, Speech, and Signal Processing</i> (<b>ICASSP</b>), 2018.
 					<br>
 						<a href="https://kedema.org/paper/18_ICASSP_GTI-IQA.pdf">[PDF]</a>
 						<a href="https://kedema.org/code/GTI_IQA.rar">[TensorFlow Code]</a>
@@ -1296,7 +1359,7 @@
 					<br>
 					Jinling Chen, Yiwen Xu, Kede Ma, Huiwen Huang, and Tiesong Zhao
 					<br>
-					<i>Tenth International Conference on Quality of Multimedia Experience  </i>(<b>QoMEX</b>), 2018.
+					<i>Tenth International Conference on Quality of Multimedia Experience </i> (<b>QoMEX</b>), 2018.
 					<br>
 						<a href="https://kedema.org/paper/18_QoMEX_NIQA.pdf">[PDF]</a>
 				</div>
@@ -1330,7 +1393,7 @@
 					<br>
 					Xiongkuo Min, Kede Ma, Ke Gu, Guangtao Zhai, Zhou Wang, and Weisi Lin
 					<br>
-					<i>IEEE Transactions on Image Processing </i>(<b>TIP</b>), vol. 26, no. 11, pp. 5462-5474, 2017. 
+					<i>IEEE Transactions on Image Processing</i> (<b>TIP</b>), vol. 26, no. 11, pp. 5462-5474, 2017. 
 					<br>
 						<a href="https://kedema.org/paper/17_TIP_UCA.pdf">[PDF]</a>
 						<a href="https://sites.google.com/site/minxiongkuo/uca">[Project Page]</a>
@@ -1343,7 +1406,7 @@
 					<br>
 					Kede Ma, Wentao Liu, Tongliang Liu, Zhou Wang, and Dacheng Tao
 					<br>
-					<i>IEEE Transactions on Image Processing </i>(<b>TIP</b>), vol. 26, no. 8, pp. 3951-3964, 2017. 
+					<i>IEEE Transactions on Image Processing</i> (<b>TIP</b>), vol. 26, no. 8, pp. 3951-3964, 2017. 
 					<br>
 						<a href="https://arxiv.org/abs/1904.06505">[arXiv]</a>
 						<a href="https://kedema.org/code/dipIQ.rar">[MATLAB Code]</a>
@@ -1356,7 +1419,7 @@
 					<br>
 					Kede Ma, Hui Li, Hongwei Yong, Zhou Wang, Deyu Meng, and Lei Zhang
 					<br>
-					<i>IEEE Transactions on Image Processing </i>(<b>TIP</b>), vol. 26, no. 5, pp. 2519-2532, 2017.   
+					<i>IEEE Transactions on Image Processing</i> (<b>TIP</b>), vol. 26, no. 5, pp. 2519-2532, 2017.   
 					<br>
 						<a href="https://kedema.org/paper/17_TIP_SPD-MEF.pdf">[PDF]</a>
 						<a href="https://kedema.org/paper/17_TIP_SPD-MEF_sup.pdf">[Supplement]</a>
@@ -1370,7 +1433,7 @@
 					<br>
 					Jiheng Wang, Shiqi Wang, Kede Ma, and Zhou Wang
 					<br>
-					<i>IEEE Transactions on Image Processing </i>(<b>TIP</b>), vol. 26, no. 3, pp. 1202-1215, 2017.   
+					<i>IEEE Transactions on Image Processing</i> (<b>TIP</b>), vol. 26, no. 3, pp. 1202-1215, 2017.   
 					<br>
 						<a href="https://kedema.org/paper/17_TIP_DEPTH.pdf">[PDF]</a>
 						<a href="https://sites.google.com/view/wangjiheng/databases/waterloo-ivc-3d-depth-quality-database">[Project Page]</a>
@@ -1382,7 +1445,7 @@
 					<br>
 					Kede Ma, Zhengfang Duanmu, Qingbo Wu, Zhou Wang, Hongwei Yong, Hongliang Li, and  Lei Zhang
 					<br>
-					<i>IEEE Transactions on Image Processing </i>(<b>TIP</b>), vol. 26, no. 2, pp. 1004-1016, 2017.   
+					<i>IEEE Transactions on Image Processing</i> (<b>TIP</b>), vol. 26, no. 2, pp. 1004-1016, 2017.   
 					<br>
 					<a href="https://kedema.org/paper/17_TIP_EXPLORATION.pdf">[PDF]</a>
 					<a href="https://kedema.org/project/exploration/index.html">[Project Page]</a>
@@ -1395,7 +1458,7 @@
 					<br>
 					Zhengfang Duanmu, Kai Zeng, Kede Ma, Abdul Rehman, and Zhou Wang
 					<br>
-					<i>IEEE Journal of Selected Topics in Signal Processing </i>(<b>JSTSP</b>), vol. 11, no. 1, pp. 154-166, 2017.  
+					<i>IEEE Journal of Selected Topics in Signal Processing</i> (<b>JSTSP</b>), vol. 11, no. 1, pp. 154-166, 2017.  
 					<br>
 						<a href="https://kedema.org/paper/16_JSTSP.pdf">[PDF]</a>
 						<a href="https://ece.uwaterloo.ca/~zduanmu/jstsp16qoe/">[Project Page]</a>
@@ -1408,7 +1471,7 @@
 					<br>
 					Zhengfang Duanmu, Kede Ma, and Zhou Wang
 					<br>
-					<i>ACM Multimedia </i>(<b>MM</b>), 2017.
+					<i>ACM Multimedia</i> (<b>MM</b>), 2017.
 					<br>
 						<a href="https://kedema.org/paper/17_ACM-MM.pdf">[PDF]</a>
 						<a href="https://ece.uwaterloo.ca/~zduanmu/acmmm2017qoe/">[Project Page]</a>
@@ -1421,7 +1484,7 @@
 					<br>
 					Yuming Fang, Hanwei Zhu, Kede Ma, and Zhou Wang
 					<br>
-					<i> IEEE International Conference on Image Processing </i>(<b>ICIP</b>), 2017.
+					<i> IEEE International Conference on Image Processing</i> (<b>ICIP</b>), 2017.
 					<br>
 						<a href="https://kedema.org/paper/17_ICIP.pdf">[PDF]</a>
 				</div>
@@ -1438,7 +1501,7 @@
 					<br>
 				Kede Ma, Qingbo Wu, Zhou Wang, Zhengfang Duanmu, Hongwei Yong, Hongliang Li, and Lei Zhang
 				<br>
-				<i>IEEE Conference on Computer Vision and Pattern Recognition  </i>(<b>CVPR</b>), 2016. (<span class="publication-highlight"><i>Spotlight</i></span>)
+				<i>IEEE Conference on Computer Vision and Pattern Recognition </i> (<b>CVPR</b>), 2016. (<span class="publication-highlight"><i>Spotlight</i></span>)
 				<br>
 					<a href="https://kedema.org/paper/16_CVPR_gMAD.pdf">[PDF]</a>
 					<a href="https://kedema.org/project/gMAD/index.html">[Project Page]</a>
@@ -1459,7 +1522,7 @@
 					<br>
 					Shiqi Wang, Kede Ma, Hojatollah Yeganeh, Zhou Wang, and Weisi Lin
 					<br>
-					<i>IEEE Signal Processing Letters </i>(<b>SPL</b>), vol. 22, no. 12, pp. 2387-2390, 2015.   
+					<i>IEEE Signal Processing Letters</i> (<b>SPL</b>), vol. 22, no. 12, pp. 2387-2390, 2015.   
 					<br>
 						<a href="https://kedema.org/paper/15_SPL_PCQI.pdf">[PDF]</a>
 						<a href="https://kedema.org/code/PCQI.zip">[MATLAB Code]</a>
@@ -1472,7 +1535,7 @@
 					<br>
 					Kede Ma, Tiesong Zhao, Kai Zeng, and Zhou Wang
 					<br>
-					<i>IEEE Transactions on Image Processing </i>(<b>TIP</b>), vol. 24, no. 12, pp. 4673-4685, 2015. 
+					<i>IEEE Transactions on Image Processing</i> (<b>TIP</b>), vol. 24, no. 12, pp. 4673-4685, 2015. 
 					<br>
 						<a href="https://kedema.org/paper/15_TIP_C2G-SSIM.pdf">[PDF]</a>
 						<a href="https://kedema.org/code/C2G-SSIM.rar">[MATLAB Code]</a>
@@ -1485,7 +1548,7 @@
 					<br>
 					Kede Ma, Kai Zeng, and Zhou Wang
 					<br>
-					<i>IEEE Transactions on Image Processing </i>(<b>TIP</b>), vol. 24, no. 11, pp. 3345-3356, 2015. 
+					<i>IEEE Transactions on Image Processing</i> (<b>TIP</b>), vol. 24, no. 11, pp. 3345-3356, 2015. 
 					<br>
 						<a href="https://kedema.org/paper/15_TIP_MEF.pdf">[PDF]</a>
 						<a href="https://kedema.org/code/MEF.rar">[MATLAB Code]</a>
@@ -1498,7 +1561,7 @@
 					<br>
 					Kede Ma, Hojatollah Yeganeh, Kai Zeng, and Zhou Wang
 					<br>
-					<i>IEEE Transactions on Image Processing </i>(<b>TIP</b>), vol. 24, no. 10, pp. 3086-3097, 2015.  
+					<i>IEEE Transactions on Image Processing</i> (<b>TIP</b>), vol. 24, no. 10, pp. 3086-3097, 2015.  
 					<br>
 						<a href="https://kedema.org/paper/15_TIP_TMQI-II.pdf">[PDF]</a>
 						<a href="https://kedema.org/code/TMQI_II_Opt.rar">[MATLAB Code]</a>
@@ -1511,7 +1574,7 @@
 					<br>
 					Yuming Fang, Kede Ma, Zhou Wang, Weisi Lin, Zhijun Fang, and Guangtao Zhai
 					<br>
-					<i>IEEE Signal Processing Letters </i>(<b>SPL</b>), vol. 22, no. 7, pp. 838-842, 2015.   
+					<i>IEEE Signal Processing Letters</i> (<b>SPL</b>), vol. 22, no. 7, pp. 838-842, 2015.   
 					<br>
 						<a href="https://kedema.org/paper/15_SPL_NRCDIQA.pdf">[PDF]</a>
 						<a href="https://kedema.org/code/ContrastNoReference.zip">[MATLAB Code]</a>
@@ -1524,7 +1587,7 @@
 					<br>
 					Kede Ma and Zhou Wang
 					<br>
-					<i>IEEE International Conference on Image Processing </i>(<b>ICIP</b>), 2015. (<span class="publication-highlight"><i>Top 10% Award</i></span>)
+					<i>IEEE International Conference on Image Processing</i> (<b>ICIP</b>), 2015. (<span class="publication-highlight"><i>Top 10% Award</i></span>)
 					<br>
 						<a href="https://kedema.org/paper/15_ICIPb.pdf">[PDF]</a>
 						<a href="https://kedema.org/code/SPD-MEF_Static.rar">[MATLAB Code]</a>
@@ -1537,7 +1600,7 @@
 					<br>
 					Kede Ma, Wentao Liu, and Zhou Wang
 					<br>
-					<i>IEEE International Conference on Image Processing </i>(<b>ICIP</b>), 2015.   
+					<i>IEEE International Conference on Image Processing</i> (<b>ICIP</b>), 2015.   
 					<br>
 						<a href="https://kedema.org/paper/15_ICIPa.pdf">[PDF]</a>
 				</div>
@@ -1579,7 +1642,7 @@
 					<br>
 					Kai Zeng, Kede Ma, Rania Hassen, and Zhou Wang
 					<br>
-					<i>Sixth International Workshop on Quality of Multimedia Experience </i>(<b>QoMEX</b>), 2014.
+					<i>Sixth International Workshop on Quality of Multimedia Experience</i> (<b>QoMEX</b>), 2014.
 					<br>
 						<a href="https://kedema.org/paper/14_QoMEX.pdf">[PDF]</a>
 				</div>
@@ -1591,7 +1654,7 @@
 					<br>
 					Kede Ma, Hojatollah Yeganeh, Kai Zeng, and Zhou Wang
 					<br>
-					<i>IEEE International Conference on Multimedia and Expo </i>(<b>ICME</b>), 2014. (<span class="publication-highlight"><i>Oral</i></span>)
+					<i>IEEE International Conference on Multimedia and Expo</i> (<b>ICME</b>), 2014. (<span class="publication-highlight"><i>Oral</i></span>)
 					<br>
 						<a href="https://kedema.org/paper/14_ICME.pdf">[PDF]</a>
 				</div>
@@ -1608,7 +1671,7 @@
 					<b>Reversible Data Hiding in Encrypted Images by Reserving Room before Encryption</b>
 					<br>
 					Kede Ma, Weiming Zhang, Xianfeng Zhao, Nenghai Yu, and Fenghua Li<br>
-					<i>IEEE Transactions on Information Forensics and Security </i>(<b>TIFS</b>), vol. 8, no. 3, pp. 553-562, 2013. 
+					<i>IEEE Transactions on Information Forensics and Security</i> (<b>TIFS</b>), vol. 8, no. 3, pp. 553-562, 2013. 
 					<br>
 						<a href="https://kedema.org/paper/13_TIFS_RRBE.pdf">[PDF]</a>
 						<a href="https://kedema.org/code/RRBE.rar">[MATLAB Code]</a>
@@ -1619,7 +1682,7 @@
 			<script src="https://www.stats4u.net/s4u.js" data-id="7454593575" data-style="31" async></script>
 		</div>
 		<div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 16px;">
-			<span>Last updated: Nov. 11, 2026.</span>
+			<span>Last updated: Dec. 9, 2026.</span>
 			<a href="#top">Back to top &uarr;</a>
 		</div>
 	</div>
