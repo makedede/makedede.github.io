@@ -20,6 +20,29 @@ document.addEventListener('DOMContentLoaded', function() {
         return new RegExp('(?:^|[^a-z0-9])' + escapeRegExp(str), 'i');
     }
 
+    function buildQueryRegexes(query, normalizedTexts) {
+        var words = query.split(' ');
+        var regexes = [];
+        var i = 0;
+
+        // Greedily keep the longest matching contiguous phrase (e.g. "Xin Chen" + "f")
+        // so adding more characters never loosens an already-matched phrase.
+        while (i < words.length) {
+            var matchedEnd = i + 1;
+            for (var end = words.length; end > i; end--) {
+                var phrase = words.slice(i, end).join(' ');
+                var candidateRe = buildWordStartRegex(phrase);
+                if (normalizedTexts.some(function(text) { return candidateRe.test(text); })) {
+                    matchedEnd = end;
+                    break;
+                }
+            }
+            regexes.push(buildWordStartRegex(words.slice(i, matchedEnd).join(' ')));
+            i = matchedEnd;
+        }
+        return regexes;
+    }
+
     function buildTypeView() {
         var temp = document.createElement('div');
         temp.innerHTML = yearListHTML;
@@ -68,29 +91,14 @@ document.addEventListener('DOMContentLoaded', function() {
             return pub.textContent.replace(/\s+/g, ' ').trim();
         });
 
-        var matches;
-        if (!query) {
-            matches = allPubs.map(function() { return true; });
-        } else {
-            var phraseRe = buildWordStartRegex(query);
-            matches = normalizedTexts.map(function(text) {
-                return phraseRe.test(text);
-            });
-
-            var hasPhraseMatch = matches.some(Boolean);
-            if (!hasPhraseMatch && query.indexOf(' ') !== -1) {
-                var termRes = query.split(' ').map(buildWordStartRegex);
-                matches = normalizedTexts.map(function(text) {
-                    return termRes.every(function(re) {
-                        return re.test(text);
-                    });
-                });
-            }
-        }
-
+        var queryRegexes = query ? buildQueryRegexes(query, normalizedTexts) : [];
         var visibleCount = 0;
+
         allPubs.forEach(function(pub, idx) {
-            var match = matches[idx];
+            var text = normalizedTexts[idx];
+            var match = queryRegexes.every(function(re) {
+                return re.test(text);
+            });
             pub.style.display = match ? '' : 'none';
             if (match) {
                 visibleCount++;
