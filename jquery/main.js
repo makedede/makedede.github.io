@@ -12,6 +12,14 @@ document.addEventListener('DOMContentLoaded', function() {
     var yearListHTML = listEl.innerHTML;
     var yearTagsHTML = tagEl.innerHTML;
 
+    function escapeRegExp(str) {
+        return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    function buildWordStartRegex(str) {
+        return new RegExp('(?:^|[^a-z0-9])' + escapeRegExp(str), 'i');
+    }
+
     function buildTypeView() {
         var temp = document.createElement('div');
         temp.innerHTML = yearListHTML;
@@ -49,21 +57,40 @@ document.addEventListener('DOMContentLoaded', function() {
         if (!searchInput) {
             return;
         }
-        var rawQuery = searchInput.value.trim();
-        var terms = rawQuery ? rawQuery.toLowerCase().split(/\s+/) : [];
+        var query = searchInput.value.trim().replace(/\s+/g, ' ');
         var contentEl = document.querySelector('.content');
         if (!contentEl) {
             return;
         }
 
-        // Filter all publication entries (Preprints + #list)
-        var allPubs = contentEl.querySelectorAll('.publication');
-        var visibleCount = 0;
-        allPubs.forEach(function(pub) {
-            var text = pub.textContent.toLowerCase();
-            var match = terms.every(function(term) {
-                return text.indexOf(term) !== -1;
+        var allPubs = Array.prototype.slice.call(contentEl.querySelectorAll('.publication'));
+        var normalizedTexts = allPubs.map(function(pub) {
+            return pub.textContent.replace(/\s+/g, ' ').trim();
+        });
+
+        var matches;
+        if (!query) {
+            matches = allPubs.map(function() { return true; });
+        } else {
+            var phraseRe = buildWordStartRegex(query);
+            matches = normalizedTexts.map(function(text) {
+                return phraseRe.test(text);
             });
+
+            var hasPhraseMatch = matches.some(Boolean);
+            if (!hasPhraseMatch && query.indexOf(' ') !== -1) {
+                var termRes = query.split(' ').map(buildWordStartRegex);
+                matches = normalizedTexts.map(function(text) {
+                    return termRes.every(function(re) {
+                        return re.test(text);
+                    });
+                });
+            }
+        }
+
+        var visibleCount = 0;
+        allPubs.forEach(function(pub, idx) {
+            var match = matches[idx];
             pub.style.display = match ? '' : 'none';
             if (match) {
                 visibleCount++;
@@ -82,11 +109,11 @@ document.addEventListener('DOMContentLoaded', function() {
                 }
                 sibling = sibling.nextElementSibling;
             }
-            header.style.display = (terms.length === 0 || hasVisible) ? '' : 'none';
+            header.style.display = (!query || hasVisible) ? '' : 'none';
         });
 
         if (statusEl) {
-            if (terms.length === 0) {
+            if (!query) {
                 statusEl.textContent = '';
             } else {
                 statusEl.textContent = 'Showing ' + visibleCount + ' of ' + allPubs.length + ' publications';
